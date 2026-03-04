@@ -1,0 +1,54 @@
+<!DOCTYPE html>  <!-- 代表這分檔案是 HTML5 的文件類型 -->
+<html lang="en"> <!-- 定義文件的語言為英文 -->
+    <head> <!--有點像標頭檔 -->
+        <title>POPCAT CLASSIC</title> <!--標題-->
+        <style> /* 樣式表 */
+            body { /* 頁面本體的樣式 */
+                margin: 0; /* 外邊距為0 */
+                padding: 0; /* 內邊距為0 */
+            }
+            .box { /* 外層容器的樣式 */
+                height: 100vh; /* 高度為視窗高度的100% */
+                display: flex; /* 使用 flex 排版 */
+                flex-direction: column; /* 排版方向為垂直（由上到下） */
+                align-items: center; /* 水平置中 */
+                background-color: #bdaa90; /* 背景顏色 */
+            }
+            .title { /* 標題圖片的樣式 */
+                width: 80%; /* 寬度為容器的80% */
+                max-width: 600px; /* 最大寬度為600px */
+                margin-top: 2em; /* 上方間距為2em */
+            }
+            .cat-img { /* 點擊數文字的樣式 */
+                width: 100%; /* 寬度為容器的100% */
+                max-width: 800px; /* 最大寬度為800px */
+                flex: 1; /* 填滿剩餘空間 */
+                text-align: center; /* 文字置中 */
+                color: white; /* 文字顏色為白色 */
+                font-size: 80px; /* 文字大小為80px */
+                -webkit-text-stroke: 3px black; /* 文字外框為3px黑色 */
+                font-family: sans-serif; /* 字型為無襯線字體 */
+                user-select: none; /* 防止文字被選取 */
+            }
+            #p { /* 點擊數 div 的背景圖片樣式 */
+                background-image: url('imgs/p.png'); /* 背景圖片路徑 */
+                background-position: bottom; /* 圖片靠下對齊 */
+                background-size: contain; /* 圖片縮放以填滿容器 */
+                background-repeat: no-repeat; /* 圖片不重複 */
+            }
+            #op { /* 開嘴貓咪 div 的背景圖片樣式 */
+                background-image: url('imgs/op.png'); /* 背景圖片路徑 */
+                background-position: bottom; /* 圖片靠下對齊 */
+                background-size: contain; /* 圖片縮放以填滿容器 */
+                background-repeat: no-repeat; /* 圖片不重複 */
+            }
+        </style>
+    </head>
+    <body>
+        <div class="box"> <!--外層容器，用來包裹圖片與點擊數，套用 box 樣式-->
+            <img class="title"src="imgs/popcat.svg" alt="POPCAT CLASSIC"> <!--圖片，alt是替代圖片的文字-->
+            <div class="cat-img" id="p">0</div> <!--點擊數容器，預設為0-->
+            <!-- <div class="cat-img" id="op">0</div> 開嘴貓咪點擊數容器，預設為0 -->
+        </div>
+    </body>
+</html>
