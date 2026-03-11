@@ -4,12 +4,12 @@
         <title>POPCAT CLASSIC</title> <!--標題-->
         <style> /* 樣式表 */
             body { /* 頁面本體的樣式 */
-                margin: 0; /* 外邊距為0 */
-                padding: 0; /* 內邊距為0 */
+                margin: 0; /* 外邊距為0，代表貼齊視窗 */
+                padding: 0; /* 內邊距為0(內容到邊框的距離) */
             }
-            .box { /* 外層容器的樣式 */
+            .box { /* 外層容器的樣式(HTML 裡 class="box" 的元素會套用這些樣式) */
                 height: 100vh; /* 高度為視窗高度的100% */
-                display: flex; /* 使用 flex 排版 */
+                display: flex; /* 使用 flex 排版(讓裡面的子元素更容易置中、排列) */
                 flex-direction: column; /* 排版方向為垂直（由上到下） */
                 align-items: center; /* 水平置中 */
                 background-color: #bdaa90; /* 背景顏色 */
@@ -23,14 +23,14 @@
                 width: 100%; /* 寬度為容器的100% */
                 max-width: 800px; /* 最大寬度為800px */
                 flex: 1; /* 填滿剩餘空間 */
-                text-align: center; /* 文字置中 */
+                text-align: center; /* 文字置中(裡面文字（你的 0、點擊數）水平置中) */
                 color: white; /* 文字顏色為白色 */
                 font-size: 80px; /* 文字大小為80px */
                 -webkit-text-stroke: 3px black; /* 文字外框為3px黑色 */
                 font-family: sans-serif; /* 字型為無襯線字體 */
                 user-select: none; /* 防止文字被選取 */
             }
-            #p { /* 點擊數 div 的背景圖片樣式 */
+            #p { /* 閉嘴貓咪 div 的背景圖片樣式 */
                 background-image: url('imgs/p.png'); /* 背景圖片路徑 */
                 background-position: bottom; /* 圖片靠下對齊 */
                 background-size: contain; /* 圖片縮放以填滿容器 */
@@ -50,5 +50,27 @@
             <div class="cat-img" id="p">0</div> <!--點擊數容器，預設為0-->
             <!-- <div class="cat-img" id="op">0</div> 開嘴貓咪點擊數容器，預設為0 -->
         </div>
+
+        <script>
+            let count = 0; // 定義一個變數 count，初始值為0，用來記錄點擊數
+            let catImg = document.getElementById('p'); // 取得閉嘴貓咪的 div 元素(那個顯示點擊數的東西)，並存到 catImg 變數中
+
+            // 增加點擊數的函式
+            function addCount(){
+                count++;
+                catImg.innerText = count; // 更新 catImg 的文字內容為目前的 "點擊數"!
+                catImg.id = 'op'; // 將 catImg 的 id 改為 'op'，讓網頁的圖片變成開嘴貓咪
+            }
+
+            // 箭頭函式(跟一般函式功能一樣只是寫法不同)
+            let close = ()=>{
+                catImg.id = 'p'; // 將 catImg 的 id 改回 'p'，讓網頁的圖片變回閉嘴貓咪
+            }
+
+            
+            document.addEventListener('pointerdown', addCount); // 當滑鼠點擊"下去"時，執行 addCount 函式，增加點擊數
+            document.addEventListener('pointerup', close); // (因為close是箭頭函式所以它函式名稱後面不用加括號)當滑鼠點擊"放開"時，執行 close 函式，讓貓咪閉嘴
+
+        </script>
     </body>
 </html>
